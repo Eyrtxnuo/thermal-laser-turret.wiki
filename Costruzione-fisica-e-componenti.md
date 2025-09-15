@@ -1,0 +1,27 @@
+Il progetto è centrato sulla termocamera MLX90640BAA, con risoluzione 32x24 e FOV di 110°x75°.<br>
+![image](uploads/ff7911fff66d401bc83f6cbd737906e1/image.png){width=200}<br>
+Per creare la struttura rotante ho modificato il kit braccio robotico di Futura Elettronica ([link](https://futuranet.it/prodotto/braccio-robotico-in-plexiglass/)), lasciando solo 2 motori servo: base e spalla.
+Come laser ho scelto il modulo KY-008.
+Come microcontrollore centrale ho scelto un ESP32-S3 Zero.
+
+Elenco del resto dei componenti:
+ - Buzzer passivo
+ - Transistor 2n2222
+ - Voltage level translator a 4 canali (3 usati)
+ - 1 Resistenza 1kOhm, 2 resistenze 4.7KOhm (ho usato 5.1KOhm, le più vicine che avevo)
+ - Cavi
+
+Per realizzare con i PCB e rj45 sono stati necessari anche:
+ - PCB personalizzati (progetto kiKad [qui](https://gitlab.di.unimi.it/mattia.bossi/thermal-laser-turret/-/tree/main/resources/pcb%20project))
+ - Pin header sia maschio che femmina
+ - Connettore RJ45 (senza led, ATTENZIONE i socket che ho comprato io avevano i pin dello shielding in posizioni leggermente divese che nel PCB)
+ - Cavo di rete ~15cm
+ - 1 Connettore JST XH2.54 5 pin
+
+Componenti non necessari ma consigliati:
+ - Ventola dc 5V 25mm
+ - Mini heatsink (come 9mm x 9mm, per l'ESP32).
+ - Filo di rame e condensatori come da questo [tutorial](https://peterneufeld.wordpress.com/2025/05/11/esp32-s3-zero-antenna-modification/)
+
+
+Continue here...
