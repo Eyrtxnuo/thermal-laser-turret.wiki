@@ -24,4 +24,5 @@ Componenti non necessari ma consigliati:
  - Filo di rame e condensatori come da questo [tutorial](https://peterneufeld.wordpress.com/2025/05/11/esp32-s3-zero-antenna-modification/)
 
 
-Continue here...
+Panoramica dei componenti:
+![panoramica](uploads/1c068da2689d77fef8b276c83d1aa0af/panoramica.jpg)
