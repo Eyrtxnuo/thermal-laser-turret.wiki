@@ -12,7 +12,7 @@ I pin del connettore non sono allineati alla griglia di fori con passo di 2,54mm
 Con l'utilizzo di un pcb è anche più difficile creare cortocircuiti con il saldatore o avere mille cavi volanti e la serigrafia lo rende più comprensibile.
 
 ### - Scelte componenti e progetto pcb
-A questo link [TODO]()
+A questo [link](Costruzione-fisica-e-componenti)
 
 
 ### - Portale WEB
