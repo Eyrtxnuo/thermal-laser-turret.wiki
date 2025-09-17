@@ -1,0 +1,88 @@
+Elenco comunicazioni:
+- [Arduino <-- Esp32](#Arduino----Esp32)
+- [Esp32 <--> MLX90640](#Esp32----MLX90640)
+- [Esp32 <--> Portale WEB](Esp32----Portale-WEB): 
+  - Telemetria
+  - Formato immagine
+  - Protocollo comunicazione della WebSocket
+- [Esp32 <-- ESPNOW](#Esp32----ESPNOW)
+
+## Arduino <-- Esp32
+La connessione tra Arduino e Esp è sui pin: RX di Arduino e GPIO3 dell'Esp, passando attraverso il Voltage Level Translator, e si basa su comunicazione UART a 9600 di baud rate.
+
+La comunicazione si basa sull'invio da parte dell'esp32 di "pacchetti" formati da un singolo byte, l'Arduino tratterà ogni byte ricevuto come un messaggio. Il movimento è definito come offset dalla posizione corrente.
+
+Il formato del messaggio è:
+
+bits: 0 1 2 3 4 5 6 7
+
+* bit 0 e 1: usati per checksum (bit 0 per checksum bit pari, bit 1 per checksum bit dispari)
+* bit 2,3,4: movimento verticale
+* bit 5,6,7: movimento orizzontale
+
+Il movimento (3 bit) è definito come segue:
+
+* 000: no movimento
+* 111: reset a posizione iniziale
+* 001-011: movimento "positivo" di 1-3 posizioni
+* 100-110: movimento "negativo" di 1-3 posizioni
+
+Arduino non invia mai messaggi.
+
+Esempi:
+
+* messaggio 00 000 000: non fa nulla
+* messaggio 11 111 111: resetta a default la mira (home)
+* messaggio 10 001 101: movimento +1 verticale (in alto), -2 orizzontale (sinistra)
+
+Il checksum è necessario per limitare messaggi casuali inviati dall'esp durante l'avvio.
+
+## Esp32 <--> MLX90640
+
+ESP e termocamera comunicano tramite protocollo I2C, su GPIO 6 SDA e GPIO 9 SCL, con resistenze di pullup di 5.1Kohm verso i 3,3V.
+
+La comunicazione I2C è in Fast Mode (400Kbps) e la termocamera ha l'indirizzo 0x33.
+La termocamera usa i seguenti parametri: modalità CHESS (scan a scacchiera), risoluzione ADC a 16 bit, refresh rate di 16 Hz (16 mezze immagini, quindi 8 FPS).
+
+## Esp32 <--> Portale WEB
+
+Il portale web usa diversi protocolli binari personalizzati per ridurre la mole di dati da inviare.
+La pagina web viene trasferita senza compressione, direttamente dalla PROGMEM, perchè è richiesta una sola volta.
+
+### Telemetria
+La telemetria è inviata come CSV generato dinamicamente, e i campi sono i seguenti:<br>
+temperatura chip  ;  stato wifi  ;  stato autoaim  ;  heap libera ; ragione ultimo riavvio  ;   blocco libero più grande  ;
+
+### Formato immagine
+Il frame viene inviato come un elenco di 768 short (16 bit) inviati uno dopo l'altro.
+Gli short devono essere decodificati per ottenere il loro valore decimale.
+Il numero è creato come fixed point, i 16 bit sono:  i primi 9 parte intera, gli ultimi 7 parte decimale
+va poi applicato un offset di -152,0078125 che rende il range di valori possibili da -103.992188 a 408.00000, con uno step di 0.0078125.
+
+La conversione è possibile da float a short modificato con il codice ((valore* 128) - 19457) e invertire con 
+((short + 19457) / 128.0).
+
+
+Il frame della pixelMap invece sono costruiti in due parti:
+i primi 2 byte contengono il corrente threshold codificato come i valori del frame termico, il resto del payload è formato da 768 byte, uno per pixel, e hanno il valore intero del significato del pixel.
+
+## Protocollo Websocket
+Tutti i messaggi su websocket hanno un mini header:
+il primo byte è sempre 0x7f
+il secondo byte è l'identificatore del tipo di messaggio (i tipi sono unici solo per la direzione del messaggio).
+
+L'invio su websocket si basa su invio di messaggi sempre in broadcast (tutti i client collegati), la telemetria viene inviata ogni 1500ms, i frame vengono inviati ogni volta che ne viene catturato uno.
+
+La ricezione da websocket filtra i messaggi con header non valido.
+
+
+## Esp32 <-- ESPNOW
+
+ATTENZIONE: L'esp ascolta per la ricezione di messaggi di ESPNOW solo sul canale del WIFI.
+
+I messaggi ESP devono superare alcuni filtri prima di essere considerati validi:
+- L'indirizzo destinazione del pacchetto non deve essere Broadcast  (evita messaggi di altri esp non indirizzati a questo progetto)
+- Il corpo del messaggio deve avere header valido: i primi 2 byte devono contenere 0x2f, 0xab
+- Lo struct inviato deve avere cmdType valido.
+
+I comandi disponibili tramite espnow: muovi mira, attiva automira, attiva spari.
