@@ -26,3 +26,6 @@ Componenti non necessari ma consigliati:
 
 Panoramica dei componenti:
 ![panoramica](uploads/1c068da2689d77fef8b276c83d1aa0af/panoramica.jpg)
+
+Schema delle connessioni (I pin da usare per C3 SuperMini e S3 Zero sono gli stessi):
+![schema](https://gitlab.di.unimi.it/mattia.bossi/thermal-laser-turret/-/raw/main/images/connections.png)
