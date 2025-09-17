@@ -1,11 +1,11 @@
 Elenco comunicazioni:
-- [Arduino <-- Esp32](#Arduino----Esp32)
-- [Esp32 <--> MLX90640](#Esp32----MLX90640)
-- [Esp32 <--> Portale WEB](Esp32----Portale-WEB): 
+- Arduino <-- Esp32
+- Esp32 <--> MLX90640
+- Esp32 <--> Portale WEB: 
   - Telemetria
   - Formato immagine
   - Protocollo comunicazione della WebSocket
-- [Esp32 <-- ESPNOW](#Esp32----ESPNOW)
+- Esp32 <-- ESPNOW
 
 ## Arduino <-- Esp32
 La connessione tra Arduino e Esp è sui pin: RX di Arduino e GPIO3 dell'Esp, passando attraverso il Voltage Level Translator, e si basa su comunicazione UART a 9600 di baud rate.
