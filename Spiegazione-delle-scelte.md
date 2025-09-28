@@ -9,7 +9,7 @@ Ho deciso di utilizzare una seconda scheda, solo per il controllo dei motori ser
 ### - Utilizzo di circuito stampato
 La necessità di pcb è arrivata, quando, per collegare le due zone di circuito (board + buzzer e laser + termocamera) ho deciso di usare un connettore RJ45.
 I pin del connettore non sono allineati alla griglia di fori con passo di 2,54mm di una classica millefori.
-Con l'utilizzo di un pcb è anche più difficile creare cortocircuiti con il saldatore o avere mille cavi volanti e la serigrafia lo rende più comprensibile.
+Con l'utilizzo di un pcb è anche più difficile creare cortocircuiti con il saldatore o, elimina il problema dei mille cavi volanti e la serigrafia lo rende più comprensibile.
 
 ### - Scelte componenti e progetto pcb
 A questo [link](Costruzione-fisica-e-componenti)
@@ -17,7 +17,7 @@ A questo [link](Costruzione-fisica-e-componenti)
 
 ### - Portale WEB
 Il portale web è stato creato inizialmente come strumento di debug (visualizzare il frame catturato dalla termocamera, provare il movimento dei servo). La necessità di informazioni di debug è cresciuto costantemente e, il portale si è trasformato in una vera e propria dashboard del progetto, dove è possibile anche vedere informazioni interne della scheda, come l'utilizzo dell'heap e la frammentazione della sezione libera, la temperatura del chip, il motivo dell'ultimo riavvio, e i dDm del WiFi. 
-L'utilità si è estesa anche con /update, cioè l'aggiornamento OverTheAir.
+L'utilità si è estesa anche con /update, cioè l'aggiornamento Over-The-Air.
 L'OTA è utile soprattutto perché per aggiornare il firmware tramite USB è necessario staccare la scheda dalla board e questo necessita di smontare parzialmente la torretta.
 
 ### - Utilizzo websocket per gli aggiornamenti/comandi del portale
