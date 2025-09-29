@@ -8,7 +8,7 @@ Elenco del resto dei componenti:
  - Buzzer passivo
  - Transistor 2n2222
  - Voltage level translator a 4 canali (3 usati)
- - 1 Resistenza 1kOhm, 2 resistenze 4.7KOhm (ho usato 5.1KOhm, le più vicine che avevo)
+ - 1 Resistenza 1kOhm, 2 resistenze 4.7KOhm (per pullup I2C, ho usato 5.1KOhm, le più vicine che avevo)
  - Cavi
 
 Per realizzare con i PCB e rj45 sono stati necessari anche:
@@ -29,3 +29,15 @@ Panoramica dei componenti:
 
 Schema delle connessioni (I pin da usare per C3 SuperMini e S3 Zero sono gli stessi):
 ![schema](https://gitlab.di.unimi.it/mattia.bossi/thermal-laser-turret/-/raw/main/images/connections.png)
+
+
+
+Il laser è collegato alla board tramite pin header e cavi, per la stabilità della connessione è stato necessario usare scotch per tenere i cavi dentro l'header.
+
+La termocamera usa il socket JST a 5 pin, permette la disconnessione ma la connessione rimane molto solida.
+
+La connessione RJ45 permette una facile disconnessione delle board ma la dimensione del connettore la rende poco pratica per altre connessioni.
+
+Il cavo di rete necessita una buona flessibilità, per le continue rotazioni durante il movimento verticale della mira.
+
+Le varie schede sono stampate sullo stesso PCB, divise da mousebites, evitando schede troppo piccole e quindi costose da produrre.
