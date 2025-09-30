@@ -42,6 +42,9 @@ Il checksum è necessario per limitare messaggi casuali inviati dall'esp durante
 ESP e termocamera comunicano tramite protocollo I2C, su GPIO 6 SDA e GPIO 9 SCL, con resistenze di pullup di 5.1Kohm verso i 3,3V.
 
 La comunicazione I2C è in Fast Mode (400Kbps) e la termocamera ha l'indirizzo 0x33.
+
+Il protocollo di comunicazione è proprietario e viene gestito dalla libreria Adafruit MLX90640.
+
 La termocamera usa i seguenti parametri: modalità CHESS (scan a scacchiera), risoluzione ADC a 16 bit, refresh rate di 16 Hz (16 mezze immagini, quindi 8 FPS).
 
 ## Esp32 <--> Portale WEB
@@ -64,21 +67,26 @@ La conversione è possibile da float a short modificato con il codice ((valore* 
 
 
 Il frame della pixelMap invece sono costruiti in due parti:
-i primi 2 byte contengono il corrente threshold codificato come i valori del frame termico, il resto del payload è formato da 768 byte, uno per pixel, e hanno il valore intero del significato del pixel.
+i primi 2 byte contengono il corrente threshold codificato come i valori del frame termico, il resto del payload è formato da 768 byte, uno per pixel, e hanno il valore intero del significato del pixel: 0 background, 1 foreground, 2 targer (hotspot), 3 hotspot se su background.
 
 ## Protocollo Websocket
+La websocket è accessibile al path /ws.
+
 Tutti i messaggi su websocket hanno un mini header:
-il primo byte è sempre 0x7f
+il primo byte è sempre **0x7f**
 il secondo byte è l'identificatore del tipo di messaggio (i tipi sono unici solo per la direzione del messaggio).
 
-L'invio su websocket si basa su invio di messaggi sempre in broadcast (tutti i client collegati), la telemetria viene inviata ogni 1500ms, i frame vengono inviati ogni volta che ne viene catturato uno.
+L'invio su websocket si basa su invio di messaggi sempre in broadcast (tutti i client collegati), la telemetria (0x7f **0x02**) viene inviata ogni 1500ms, i frame (0x7f **0x01**) vengono inviati ogni volta che ne viene catturato uno.
 
 La ricezione da websocket filtra i messaggi con header non valido.
-
+I comandi possibili sono:
+- (0x7f **0x01**): autoaim on/off: body 1 byte, se == 1 autoaim on, se == 0 autoaim off
+- (0x7f **0x02**): [NON IMPLEMENTATO]movimento, body 1 byte, formato uguale al formato ESP-->Arduino (senza la verifica del checksum, già garantita da WebSocket) 
+- (0x7f **0x03**): scelta immagine da streammare, 1 byte, se == 1 thermal frame, se == 2 map frame
 
 ## Esp32 <-- ESPNOW
 
-ATTENZIONE: L'esp ascolta per la ricezione di messaggi di ESPNOW solo sul canale del WIFI.
+ATTENZIONE: L'esp ascolta per la ricezione di messaggi di ESPNOW solo sul canale del WIFI. (necessità della scheda di rete)
 
 I messaggi ESP devono superare alcuni filtri prima di essere considerati validi:
 - L'indirizzo destinazione del pacchetto non deve essere Broadcast  (evita messaggi di altri esp non indirizzati a questo progetto)
