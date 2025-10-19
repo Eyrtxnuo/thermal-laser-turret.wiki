@@ -6,6 +6,7 @@ Elenco comunicazioni:
   - Formato immagine
   - Protocollo comunicazione della WebSocket
 - Esp32 <-- ESPNOW
+- (Telecomando --> Esp32)
 
 ## Arduino <-- Esp32
 La connessione tra Arduino e Esp è sui pin: RX di Arduino e GPIO3 dell'Esp, passando attraverso il Voltage Level Translator, e si basa su comunicazione UART a 9600 di baud rate.
@@ -94,3 +95,17 @@ I messaggi ESP devono superare alcuni filtri prima di essere considerati validi:
 - Lo struct inviato deve avere cmdType valido.
 
 I comandi disponibili tramite espnow: muovi mira, attiva automira, attiva spari.
+
+
+
+### (Telecomando <--> Esp32)
+Il telecomando è facoltativo e non necessario per il funzionamento.
+
+Il telecomando invia messaggi della rappresentazione binaria di uno struct, formato da 1 byte che identifica il tipo di comando, e un union, con il payload del comando.
+Tipi:
+ - movement: 1 byte, formato uguale all'[arduino](https://gitlab.di.unimi.it/mattia.bossi/thermal-laser-turret/-/wikis/Comunicazioni-e-formati-dei-messaggi#arduino----esp32)
+ - fire: 1 byte, quantità di colpi da simulare (il codice usa sempre un valore di 1 per questo parametro)
+ - autoaim: booleano, true attiva l'automira, false la disattiva
+
+Il telecomando può anche ricevere i log della torretta per reindirizzarli alla seriale.
+I log sono inviati sotto forma di c string nel payload del messaggio, ogni messaggio è considerato un log, ma i messaggi broadcast sono filtrati.
