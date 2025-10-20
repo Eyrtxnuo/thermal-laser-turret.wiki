@@ -41,3 +41,15 @@ La connessione RJ45 permette una facile disconnessione delle board ma la dimensi
 Il cavo di rete necessita una buona flessibilità, per le continue rotazioni durante il movimento verticale della mira.
 
 Le varie schede sono stampate sullo stesso PCB, divise da mousebites, evitando schede troppo piccole e quindi costose da produrre.
+
+# Telecomando
+
+Il telecomando può aiutare il debug con i log wireless, e permette di comandare la torretta in caso di problemi con wifi.
+
+Elenco dei componenti:
+- ESP C3 super mini
+- joystick 5D [[esempio](https://it.aliexpress.com/item/1005008843523313.html)]
+
+Collegamenti elettrici
+
+![image](uploads/e5b6bcf9f7fbbb38b5b6a978814205e1/image.png){height=300}
