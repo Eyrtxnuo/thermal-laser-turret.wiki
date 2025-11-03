@@ -3,6 +3,7 @@ title: Manuale d'uso
 ---
 
 
+
 # Manuale d'uso
 La torretta è stata progettata per essere plug-and-play per le funzionalità base.
 È necessario solo collegare l'alimentazione, e aspettare un paio di secondi per la modalità di mira automatica. Questa modalità non ha comandi utente ed è completamente autonoma.
@@ -44,7 +45,7 @@ Per poter compilare il codice è necessario creare una copia del file environmen
 # Upload
 
 Evitare di fare l'upload via usb quando la scheda è montata nel circuito, la scheda **andrà** in brownout.
-L'upload si può fare tramite usb o OTA.
+L'upload si può fare tramite usb a scheda scollegata o OTA.
 
 Per l'upload OTA è necessario premere il bottone **Sketch>Export compiled binaries** nell'ide Arduino, poi **Sketch>Show Sketch folder** e navigare in build/_FQBN_/ (FQBN = fully qualified board name, esempio: esp32.esp32.waveshare_esp32_s3_zero  --> build\esp32.esp32.waveshare_esp32_s3_zero)
 e caricare il file esp-joined.ino.bin nell'url http://board-ip/update .
