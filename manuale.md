@@ -2,6 +2,7 @@
 title: Manuale d'uso
 ---
 
+
 # Manuale d'uso
 La torretta è stata progettata per essere plug-and-play per le funzionalità base.
 È necessario solo collegare l'alimentazione, e aspettare un paio di secondi per la modalità di mira automatica. Questa modalità non ha comandi utente ed è completamente autonoma.
@@ -33,8 +34,17 @@ Il controller ha 2 funzionalità principali:
 - comandi manuali
 - remote debug
 
-La funzionaltà principale, i comandi manuali, permettono di muovere la torretta(joystick) e sparare(pressione joystick centrale), oltre che abilitare e disabilitare la mira automatica (tasto sul retro).
+La funzionaltà principale, i comandi manuali, permettono di muovere la torretta(joystick) e sparare(pressione joystick centrale), oltre che abilitare e disabilitare la mira automatica (tasto sul retro, e disabilita la mira all'accensione).
 Il controller può anche fare da relay wireless dei i log della torretta (tramite ESPNOW) verso la seriale USB.
 
+# Build
 
-Todo (manuale d'uso a progetto completo, no costruzione, build, upload.)
+Per poter compilare il codice è necessario creare una copia del file environment.h.example con nome environment.h e modificare i parametri a piacere. Il mac address del telecomando non è da cambiare, visto che viene assegnato dallo script, e overrida temporaneamente quello della scheda.
+
+# Upload
+
+Evitare di fare l'upload via usb quando la scheda è montata nel circuito, la scheda **andrà** in brownout.
+L'upload si può fare tramite usb o OTA.
+
+Per l'upload OTA è necessario premere il bottone **Sketch>Export compiled binaries** nell'ide Arduino, poi **Sketch>Show Sketch folder** e navigare in build/_FQBN_/ (FQBN = fully qualified board name, esempio: esp32.esp32.waveshare_esp32_s3_zero  --> build\esp32.esp32.waveshare_esp32_s3_zero)
+e caricare il file esp-joined.ino.bin nell'url http://board-ip/update .
