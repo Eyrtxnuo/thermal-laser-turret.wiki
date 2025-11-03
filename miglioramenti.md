@@ -2,6 +2,7 @@
 title: Miglioramenti possibli
 ---
 
+
 TODO:
 elenco per ricordare:
  - collegare ARDUINO TX e poter ricevere feedback dei movimenti.
@@ -11,3 +12,4 @@ elenco per ricordare:
  - individuare target tramite blob, per ridurre il rumore.
  - (batteria interna)
  - switch di accensione e bottone reset
+ - comunicazione instabile con tx espnow e wifi in contemporanea
