@@ -1,6 +1,7 @@
 ---
 title: Manuale d'uso
 ---
+
 # Manuale d'uso
 La torretta è stata progettata per essere plug-and-play per le funzionalità base.
 È necessario solo collegare l'alimentazione, e aspettare un paio di secondi per la modalità di mira automatica. Questa modalità non ha comandi utente ed è completamente autonoma.
@@ -19,11 +20,21 @@ Il portale web si divide in 3 pagine:
 - Update OTA: /update
 
 La pagina HOME contiene lo streaming in diretta dell'immagine termica dalla torretta, un interruttore per disattivare la automira e alcuni bottoni per controllare il movimento della torretta.
+È possibile, schiacciando l'immagine termica, visualizzare anche la classificazione dei pixel invece della temperatura.
 
 La pagina LOG mostra i log della torretta, con possibilità di nascondere i messaggi in base al loro loglevel
 
 Entrambe le pagine hanno una barra in alto che contiene alcune informazioni di telemetria: lo stato dell'heap, motivo ultimo riavvio, temperatura del core ESP e eventuale potenza del segnale WIFI.
 
 La pagina UPDATE permette di effettuare un update Over-The-Air del software dell'ESP. questa pagina si basa su una versione modificata della libreria ElegantOTA.
+
+### Controller
+Il controller ha 2 funzionalità principali:
+- comandi manuali
+- remote debug
+
+La funzionaltà principale, i comandi manuali, permettono di muovere la torretta(joystick) e sparare(pressione joystick centrale), oltre che abilitare e disabilitare la mira automatica (tasto sul retro).
+Il controller può anche fare da relay wireless dei i log della torretta (tramite ESPNOW) verso la seriale USB.
+
 
 Todo (manuale d'uso a progetto completo, no costruzione, build, upload.)
