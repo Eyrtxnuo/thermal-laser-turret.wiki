@@ -4,6 +4,7 @@ title: Manuale d'uso
 
 
 
+
 # Manuale d'uso
 La torretta è stata progettata per essere plug-and-play per le funzionalità base.
 È necessario solo collegare l'alimentazione, e aspettare un paio di secondi per la modalità di mira automatica. Questa modalità non ha comandi utente ed è completamente autonoma.
@@ -40,7 +41,7 @@ Il controller può anche fare da relay wireless dei i log della torretta (tramit
 
 # Build
 
-Per poter compilare il codice è necessario creare una copia del file environment.h.example con nome environment.h e modificare i parametri a piacere. Il mac address del telecomando non è da cambiare, visto che viene assegnato dallo script, e overrida temporaneamente quello della scheda.
+Per poter compilare il codice è necessario creare una copia del file environment.h.example con nome environment.h e modificare i parametri a piacere. Il mac address del telecomando non è da cambiare, visto che viene assegnato dallo script, e sovrascrive temporaneamente quello della scheda.
 
 # Upload
 
