@@ -46,7 +46,7 @@ La comunicazione I2C è in Fast Mode (400Kbps) e la termocamera ha l'indirizzo 0
 
 Il protocollo di comunicazione è proprietario e viene gestito dalla libreria Adafruit MLX90640.
 
-La termocamera usa i seguenti parametri: modalità CHESS (scan a scacchiera), risoluzione ADC a 16 bit, refresh rate di 16 Hz (16 mezze immagini, quindi 8 FPS).
+La termocamera usa i seguenti parametri: modalità CHESS (scan a scacchiera), risoluzione ADC a 16 bit, refresh rate di 16 Hz (16 mezze immagini al secondo, quindi 8 FPS).
 
 ## Esp32 <--> Portale WEB
 
@@ -55,20 +55,22 @@ La pagina web viene trasferita senza compressione, direttamente dalla PROGMEM, p
 
 ### Telemetria
 La telemetria è inviata come CSV generato dinamicamente, e i campi sono i seguenti:<br>
-temperatura chip  ;  stato wifi  ;  stato autoaim  ;  heap libera ; ragione ultimo riavvio  ;   blocco libero più grande  ;
+temperatura chip  ;  stato wifi  ;  stato autoaim  ;  heap libera ; ragione ultimo riavvio  ;   blocco libero più grande (heap)  ;
 
 ### Formato immagine
-Il frame viene inviato come un elenco di 768 short (16 bit) inviati uno dopo l'altro.
+Esistono 2 formati immagine ottenibili dalla torretta:
+ - Frame termici: invia le temperature lette dai pixel della termocamera.
+ - pixelMap: invia lo stato interno dei pixel (quali sono sfondo, quali no + pixel target) e il corrente treshold dinamico.
+
+Il frame termico viene inviato come un elenco di 768 short (16 bit) inviati uno dopo l'altro.
 Gli short devono essere decodificati per ottenere il loro valore decimale.
-Il numero è creato come fixed point, i 16 bit sono:  i primi 9 parte intera, gli ultimi 7 parte decimale
+Il numero è creato come fixed point, i 16 bit sono:  i primi 9 bit parte intera, gli ultimi 7 bit parte decimale
 va poi applicato un offset di -152,0078125 che rende il range di valori possibili da -103.992188 a 408.00000, con uno step di 0.0078125.
 
-La conversione è possibile da float a short modificato con il codice ((valore* 128) - 19457) e invertire con 
-((short + 19457) / 128.0).
+La conversione è possibile da float a short modificato con la formula ((valore* 128) - 19457) ed è possibile riottenere il valore originale con ((short + 19457) / 128.0).
 
-
-Il frame della pixelMap invece sono costruiti in due parti:
-i primi 2 byte contengono il corrente threshold codificato come i valori del frame termico, il resto del payload è formato da 768 byte, uno per pixel, e hanno il valore intero del significato del pixel: 0 background, 1 foreground, 2 targer (hotspot), 3 hotspot se su background.
+I frame della pixelMap invece sono costruiti in due parti:
+i primi 2 byte contengono il corrente threshold codificato come i valori del frame termico, il resto del payload è formato da 768 byte, uno per pixel, e hanno il valore intero del significato del pixel: 0 background, 1 foreground, 2 targer (hotspot), 3 hotspot se su background (target non valido).
 
 ## Protocollo Websocket
 La websocket è accessibile al path /ws.
@@ -77,7 +79,7 @@ Tutti i messaggi su websocket hanno un mini header:
 il primo byte è sempre **0x7f**
 il secondo byte è l'identificatore del tipo di messaggio (i tipi sono unici solo per la direzione del messaggio).
 
-L'invio su websocket si basa su invio di messaggi sempre in broadcast (tutti i client collegati), la telemetria (0x7f **0x02**) viene inviata ogni 1500ms, i frame (0x7f **0x01**) vengono inviati ogni volta che ne viene catturato uno.
+L'invio su websocket si basa su invio di messaggi sempre in broadcast (tutti i client collegati), la telemetria (0x7f **0x02**) viene inviata ogni 1500ms, i frame (0x7f **0x01**) vengono inviati ogni volta che ne viene catturato uno. I log (0x7f **0x03**) vengono inviati come messaggi testuali che iniziano subito dopo l'header.
 
 La ricezione da websocket filtra i messaggi con header non valido.
 I comandi possibili sono:
@@ -87,7 +89,7 @@ I comandi possibili sono:
 
 ## Esp32 <-- ESPNOW
 
-ATTENZIONE: L'esp ascolta per la ricezione di messaggi di ESPNOW solo sul canale del WIFI. (necessità della scheda di rete)
+ATTENZIONE: L'esp ascolta per la ricezione di messaggi di ESPNOW solo sul canale del WIFI. (necessità della scheda di rete). La comunicazione eccessiva su ESPNOW rende instabile la comunicazione wifi.
 
 I messaggi ESP devono superare alcuni filtri prima di essere considerati validi:
 - L'indirizzo destinazione del pacchetto non deve essere Broadcast  (evita messaggi di altri esp non indirizzati a questo progetto)
@@ -95,7 +97,6 @@ I messaggi ESP devono superare alcuni filtri prima di essere considerati validi:
 - Lo struct inviato deve avere cmdType valido.
 
 I comandi disponibili tramite espnow: muovi mira, attiva automira, attiva spari.
-
 
 
 ### (Telecomando <--> Esp32)
@@ -108,4 +109,4 @@ Tipi:
  - autoaim: booleano, true attiva l'automira, false la disattiva
 
 Il telecomando può anche ricevere i log della torretta per reindirizzarli alla seriale.
-I log sono inviati sotto forma di c string nel payload del messaggio, ogni messaggio è considerato un log, ma i messaggi broadcast sono filtrati.
+I log sono inviati sotto forma di c string nel payload del messaggio, ogni messaggio ricevuto è considerato un log, ad eccezione dei messaggi broadcast che sono filtrati.
