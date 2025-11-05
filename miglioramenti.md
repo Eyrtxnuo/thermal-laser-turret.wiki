@@ -3,6 +3,7 @@ title: Miglioramenti possibli
 ---
 
 
+
 TODO:
 elenco per ricordare:
  - collegare ARDUINO TX e poter ricevere feedback dei movimenti.
@@ -13,3 +14,4 @@ elenco per ricordare:
  - (batteria interna)
  - switch di accensione e bottone reset
  - comunicazione instabile con tx espnow e wifi in contemporanea
+ - usare un sensore mmWave per individuare il bersaglio umano rimuovendo problematiche dell'individuazione del target termico 
