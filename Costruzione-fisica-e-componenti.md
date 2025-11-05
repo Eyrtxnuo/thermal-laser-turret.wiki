@@ -21,7 +21,7 @@ Per realizzare con i PCB e rj45 sono stati necessari anche:
 Componenti non necessari ma consigliati:
  - Ventola dc 5V 25mm
  - Mini heatsink (circa 9mm x 9mm, per l'ESP32).
- - Filo di rame e condensatori come da questo [tutorial](https://peterneufeld.wordpress.com/2025/05/11/esp32-s3-zero-antenna-modification/)
+ - Condensatore da 100nF come da questo [tutorial](https://peterneufeld.wordpress.com/2025/05/11/esp32-s3-zero-antenna-modification/) (ho installato solo il condensatore, non l'antenna)
 
 
 Panoramica dei componenti:
