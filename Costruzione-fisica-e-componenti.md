@@ -37,6 +37,16 @@ Il laser è collegato alla board tramite pin header e cavi, per la stabilità de
 La termocamera usa il socket JST a 5 pin, permette la disconnessione ma la connessione rimane molto solida.
 
 La connessione RJ45 permette una facile disconnessione delle board ma la dimensione del connettore la rende poco pratica per altre connessioni.
+<details><summary>Collegamenti pin RJ45 </summary>
+        <ul> 1: <b>GND</b> </ul>
+        <ul> 2: <b>5V</b> </ul>
+        <ul> 3: <b>3V3</b> </ul>
+        <ul> 4: <b>GPIO3</b> (shiftato a 5V) per controllo laser </ul>
+        <ul> 5: non collegato </ul>
+        <ul> 6: non collegato </ul>
+        <ul> 7: <b>GPIO9</b>: pin SCL (collegato in pullUp a 3V3 con 5.1KOhm)
+        <ul> 8: <b>GPIO6</b>: pin SDA (collegato in pullUp a 3V3 con 5.1KOhm) </ul>
+</details>
 
 Il cavo di rete necessita una buona flessibilità, per le continue rotazioni durante il movimento verticale della mira.
 
